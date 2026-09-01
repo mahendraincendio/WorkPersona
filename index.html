@@ -160,7 +160,6 @@
   .trait-card .trait-desc,
   .fuel-wrap p,
   .env-card p,
-  .disclaimer,
   .faq-item p,
   .bullet-list li{
     text-align:justify;
@@ -324,6 +323,36 @@
     flex-shrink:0;
     padding-top:2px;
   }
+  .about-section{margin-bottom:14px;}
+  .about-list{padding-top:20px;}
+  .about-list p{
+    margin:0 0 18px;
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-70);
+    max-width:72ch;
+    text-align:justify;
+  }
+  .about-list p:last-child{margin-bottom:0;}
+  .disc-body p{
+    font-size:15px; line-height:1.75; color:var(--ink-70);
+    margin:0 0 18px; text-align:justify;
+  }
+  .disc-confirm{
+    display:flex; gap:13px; align-items:flex-start;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+    margin:28px 0 24px;
+    cursor:pointer;
+  }
+  .disc-confirm input{
+    width:18px; height:18px; margin:1px 0 0; flex-shrink:0;
+    accent-color:var(--amber-deep); cursor:pointer;
+  }
+  .disc-confirm span{font-size:14.5px; line-height:1.5; color:var(--ink);}
+  .btn-primary:disabled{opacity:.4; cursor:not-allowed;}
   .legend-lead{
     font-size:14px; line-height:1.65; color:var(--ink-70);
     margin:0 0 16px;
@@ -823,15 +852,6 @@
   .env-card p{margin:0 0 10px;}
   .env-card p:last-child{margin-bottom:0;}
 
-  .disclaimer{
-    font-size:12.5px;
-    line-height:1.6;
-    color:var(--ink-50);
-    border-top:1px solid var(--line);
-    padding-top:24px;
-    margin-top:20px;
-  }
-
   .faq-section{
     margin:8px 0 52px;
     background:var(--card);
@@ -1269,6 +1289,21 @@
   </section>
 
   <!-- SCREEN 2: INSTRUCTIONS -->
+  <!-- SCREEN 2: DISCLAIMER -->
+  <section class="screen" id="screen-disclaimer">
+    <h2 class="instr-title">Disclaimer</h2>
+    <div class="disc-body">
+      <p>Assessment ini memberikan gambaran mengenai kecenderungan gaya kerja berdasarkan persepsi individu terhadap dirinya pada saat pengisian. Respons yang diberikan dapat dipengaruhi oleh berbagai faktor, seperti kondisi emosional, situasi pekerjaan, serta cara individu memandang dirinya pada waktu tertentu. Oleh karena itu, hasil assessment perlu dipahami sebagai gambaran kecenderungan, bukan sebagai pengukuran yang bersifat mutlak.</p>
+      <p>Assessment ini bukan merupakan alat diagnosis psikologis dan tidak dimaksudkan untuk menentukan apakah suatu karakteristik tergolong baik atau buruk. Hasil yang diperoleh sebaiknya digunakan sebagai bahan refleksi untuk memahami kecenderungan diri, sekaligus sebagai dasar untuk melakukan diskusi lebih lanjut.</p>
+      <p>Interpretasi hasil juga perlu mempertimbangkan informasi lain yang relevan, seperti pengalaman dan rekam jejak kerja, umpan balik dari lingkungan sekitar, serta pengamatan individu terhadap dirinya sendiri. Dengan demikian, hasil assessment sebaiknya tidak digunakan sebagai satu-satunya dasar dalam menarik kesimpulan mengenai kepribadian atau gaya kerja seseorang.</p>
+    </div>
+    <label class="disc-confirm" for="discAgree">
+      <input type="checkbox" id="discAgree">
+      <span>Saya telah membaca dan memahami</span>
+    </label>
+    <button class="btn btn-primary" id="btnDiscContinue" disabled>Lanjutkan</button>
+  </section>
+
   <section class="screen" id="screen-instructions">
     <h2 class="instr-title">Cara Mengisi Assessment</h2>
     <ul class="instr-list">
@@ -1377,8 +1412,19 @@
       </div>
     </div>
 
-    <p class="disclaimer">Catatan: Hasil ini menggambarkan kecenderungan gaya kerja berdasarkan respons Anda pada assessment ini, bukan label kepribadian yang bersifat mutlak atau diagnosis psikologis.</p>
     </div>
+
+    <details class="faq-section about-section">
+      <summary class="faq-master">
+        <h3 class="section-title">Tentang Hasil Assessment</h3>
+        <span class="faq-count mono">Penting dibaca</span>
+      </summary>
+      <div class="faq-list about-list">
+        <p>Hasil assessment ini memberikan gambaran mengenai kecenderungan gaya kerja berdasarkan respons Anda terhadap 40 pernyataan. Hasil yang diperoleh tidak dimaksudkan sebagai label kepribadian yang bersifat mutlak maupun sebagai diagnosis psikologis.</p>
+        <p>Sebagaimana alat ukur yang menggunakan penilaian diri (self-report), assessment ini memiliki keterbatasan dalam tingkat ketepatannya. Hasil sangat dipengaruhi oleh bagaimana Anda memandang dan mengevaluasi diri pada saat pengisian. Oleh karena itu, respons dapat menunjukkan perbedaan apabila assessment dilakukan kembali pada waktu atau dalam situasi yang berbeda. Persentase yang ditampilkan sebaiknya dipahami sebagai indikasi arah kecenderungan, bukan sebagai nilai yang bersifat presisi. Perbedaan persentase yang relatif kecil antara dua kecenderungan juga tidak selalu menunjukkan perbedaan yang bermakna.</p>
+        <p>Hasil assessment sebaiknya dipertimbangkan sebagai salah satu sumber informasi dalam memahami gaya kerja seseorang. Pemahaman yang lebih menyeluruh dapat diperoleh dengan mempertimbangkan berbagai sumber lain, seperti pengalaman dan rekam jejak kerja, umpan balik dari rekan kerja maupun atasan, serta pengamatan terhadap perilaku dari waktu ke waktu. Dengan demikian, untuk keputusan yang berkaitan dengan penempatan, pengembangan, maupun seleksi, hasil assessment ini sebaiknya tidak digunakan sebagai satu-satunya dasar pertimbangan.</p>
+      </div>
+    </details>
 
     <details class="faq-section">
       <summary class="faq-master">
@@ -1388,7 +1434,7 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Apa arti persentase pada bagian Your Work Style?</summary>
-          <p>Persentase menunjukkan seberapa condong cara kerja Anda ke salah satu dari dua sisi dalam setiap aspek. Kedua sisi selalu berjumlah 100%. Misalnya, Directing 66% dan Self-Directed 34% berarti cara kerja Anda lebih condong ke sisi Directing. Angka skor di bawahnya menunjukkan rata-rata jawaban Anda pada masing-masing sisi, dengan skala 1–4.</p>
+          <p>Persentase menunjukkan seberapa condong cara kerja Anda ke salah satu dari dua sisi dalam setiap aspek. Kedua sisi selalu berjumlah 100%. Misalnya, Directing 66% dan Guided 34% berarti cara kerja Anda lebih condong ke sisi Directing. Angka skor di bawahnya menunjukkan rata-rata jawaban Anda pada masing-masing sisi, dengan skala 1–4.</p>
           <p>Jika skor kedua sisi cukup berdekatan, Anda akan melihat keterangan tambahan pada aspek tersebut. Ini menunjukkan bahwa Anda cukup fleksibel dalam menggunakan kedua cara kerja sehingga kecenderungan yang ditampilkan sebaiknya dipahami sebagai kecenderungan yang relatif tipis.</p>
         </details>
         <details class="faq-item">
@@ -1472,7 +1518,7 @@
     <div class="eyebrow">Work Persona</div>
     <h2 class="instr-title">Delapan Work Persona</h2>
     <div class="lib-intro">
-      <p>Work Persona terbentuk dari kombinasi tiga aspek. Pertama, bagaimana seseorang memandang dan menggunakan kewenangan serta kendali dalam bekerja (<strong>Directing</strong> atau <strong>Self-Directed</strong>). Kedua, bagaimana ia menata pekerjaan dan proses berpikirnya (<strong>Systematic</strong> atau <strong>Fluid</strong>). Ketiga, bagaimana ia berinteraksi dengan orang lain di tempat kerja (<strong>Connector</strong> atau <strong>Independent</strong>).</p>
+      <p>Work Persona terbentuk dari kombinasi tiga aspek. Pertama, bagaimana seseorang memandang dan menggunakan kewenangan serta kendali dalam bekerja (<strong>Directing</strong> atau <strong>Guided</strong>). Kedua, bagaimana ia menata pekerjaan dan proses berpikirnya (<strong>Systematic</strong> atau <strong>Fluid</strong>). Ketiga, bagaimana ia berinteraksi dengan orang lain di tempat kerja (<strong>Connector</strong> atau <strong>Independent</strong>).</p>
       <p>Kombinasi dari ketiga aspek tersebut menghasilkan delapan persona. Tidak ada persona yang lebih baik daripada persona lainnya. Setiap persona memiliki cara tersendiri dalam memberikan kontribusi, kondisi kerja yang dapat menunjang performanya, serta tantangan yang perlu dikelola.</p>
     </div>
     <div class="lib-list" id="libList"></div>
@@ -1481,7 +1527,7 @@
     </div>
   </section>
 
-  <footer class="app-footer">Work Persona Assessment<div class="app-version mono">v1.4.0</div></footer>
+  <footer class="app-footer">Work Persona Assessment<div class="app-version mono">v1.5.0</div></footer>
 </div>
 
 <button class="to-top" id="btnToTop" aria-label="Kembali ke atas halaman" title="Kembali ke atas">&#8593;</button>
@@ -1538,8 +1584,13 @@
        text   item wording, verbatim
        axis   'authority' | 'structure' | 'social' | 'drive'
        code   sub-aspect code (drives the Distinctive Traits engine)
-       pole   the pole this item is KEYED to — a high Likert answer
-              adds its raw value to THIS pole, never to the opposite one
+       pole   the pole this item is KEYED to — the answer is credited to
+              THIS pole, never to the opposite one
+       poleDir +1 (default, may be omitted) / -1 = how the answer is
+              credited to that pole. +1 adds the raw value; -1 adds the
+              reversed value (5 - raw). Use -1 when an item is worded
+              towards one pole but is deliberately keyed to the other,
+              so the pole counts stay balanced.
        dir    +1 / -1 = how the item loads on its sub-aspect scale
               (kept separate from `pole` so the sub-aspect stays
               internally coherent even when two items keyed to the
@@ -1551,27 +1602,27 @@
   var QUESTIONS = [
     /* --- Structure & Thinking Style : Systematic <-> Fluid --------- */
     {id:1,  axis:'structure', code:'C', pole:'Systematic', dir: 1, text:"Saya menempatkan segala sesuatunya secara rapi dan teratur."},
-    {id:2,  axis:'structure', code:'C', pole:'Fluid',      dir:-1, text:"Saya biasanya langsung mulai bekerja meskipun langkah-langkahnya belum tersusun dengan jelas."},
+    {id:2,  axis:'structure', code:'C', pole:'Fluid',      dir:-1, text:"Saya dapat bekerja dengan baik meskipun tidak ada sistem atau prosedur yang jelas."},
     {id:3,  axis:'structure', code:'D', pole:'Systematic', dir: 1, text:"Saya senang bekerja dengan sangat cermat dan hati-hati."},
     {id:4,  axis:'structure', code:'D', pole:'Fluid',      dir:-1, text:"Detail kecil sering luput dari perhatian saya."},
     {id:5,  axis:'structure', code:'E', pole:'Systematic', dir: 1, text:"Ketika pekerjaan tidak berjalan sesuai rencana, saya butuh waktu sejenak sebelum merespons."},
     {id:6,  axis:'structure', code:'E', pole:'Fluid',      dir:-1, text:"Ketika ada yang mengusik perasaan saya di tempat kerja, orang biasanya bisa langsung melihatnya dari reaksi saya."},
     {id:7,  axis:'structure', code:'R', pole:'Systematic', dir: 1, text:"Sebelum mengambil tindakan, saya biasanya mempertimbangkan beberapa langkah yang mungkin dilakukan."},
-    {id:8,  axis:'structure', code:'R', pole:'Fluid',      dir:-1, text:"Saya biasanya lebih cepat memahami sesuatu dengan langsung mencoba mengerjakan daripada mempelajarinya terlebih dahulu."},
+    {id:8,  axis:'structure', code:'R', pole:'Fluid',      dir: 1, poleDir:-1, text:"Saya banyak menggunakan waktu saya untuk berpikir jauh ke depan secara terperinci."},
 
-    /* --- Authority & Control : Directing <-> Self-Directed --------- */
-    {id:9,  axis:'authority', code:'F', pole:'Self-Directed', dir:-1, text:"Saya cenderung menyesuaikan cara kerja saya dengan arahan atasan."},
-    {id:10, axis:'authority', code:'F', pole:'Self-Directed', dir:-1, text:"Saya ingin atasan saya menyukai saya."},
-    {id:11, axis:'authority', code:'W', pole:'Self-Directed', dir:-1, text:"Saya lebih nyaman diberi arahan yang rinci daripada dibiarkan menentukan caranya sendiri."},
-    {id:12, axis:'authority', code:'W', pole:'Self-Directed', dir: 1, text:"Saya sering menentukan sendiri cara kerja saya tanpa menunggu arahan."},
-    {id:13, axis:'authority', code:'L', pole:'Directing',     dir: 1, text:"Dalam kerja tim, saya nyaman mengambil peran untuk menentukan arah atau pembagian tugas."},
+    /* --- Authority & Control : Directing <-> Guided --------- */
+    {id:9,  axis:'authority', code:'F', pole:'Guided', dir:-1, text:"Saya cenderung menyesuaikan cara kerja saya dengan arahan atasan."},
+    {id:10, axis:'authority', code:'F', pole:'Guided', dir:-1, text:"Saya ingin atasan saya menyukai saya."},
+    {id:11, axis:'authority', code:'W', pole:'Guided', dir:-1, text:"Saya lebih nyaman diberi arahan yang rinci daripada dibiarkan menentukan caranya sendiri."},
+    {id:12, axis:'authority', code:'W', pole:'Guided', dir: 1, poleDir:-1, text:"Saya sering menentukan sendiri cara kerja saya tanpa menunggu arahan."},
+    {id:13, axis:'authority', code:'L', pole:'Directing',     dir:-1, poleDir:-1, text:"Dalam kerja tim, saya lebih nyaman berkontribusi sebagai anggota daripada menjadi orang yang memimpin."},
     {id:14, axis:'authority', code:'L', pole:'Directing',     dir: 1, text:"Ketika tim belum menentukan arah, saya cenderung mengambil inisiatif untuk mengarahkannya."},
     {id:15, axis:'authority', code:'P', pole:'Directing',     dir: 1, text:"Saya merasa lebih tenang ketika pekerjaan tim dijalankan dengan cara yang saya tentukan."},
-    {id:16, axis:'authority', code:'P', pole:'Directing',     dir: 1, text:"Saya cenderung mendorong orang lain untuk bekerja lebih keras."},
+    {id:16, axis:'authority', code:'P', pole:'Directing',     dir:-1, poleDir:-1, text:"Saya kurang nyaman berada dalam posisi yang mengharuskan saya mengarahkan cara kerja orang lain."},
     {id:17, axis:'authority', code:'I', pole:'Directing',     dir: 1, text:"Saya biasanya tidak butuh waktu lama untuk mengambil keputusan."},
-    {id:18, axis:'authority', code:'I', pole:'Self-Directed', dir: 1, text:"Saya biasanya bisa mengambil keputusan tanpa perlu banyak meminta pendapat orang lain."},
+    {id:18, axis:'authority', code:'I', pole:'Guided', dir: 1, poleDir:-1, text:"Saya biasanya bisa mengambil keputusan tanpa perlu banyak meminta pendapat orang lain."},
     {id:19, axis:'authority', code:'K', pole:'Directing',     dir: 1, text:"Saya cenderung tetap mempertahankan pendapat saya meskipun kebanyakan orang tidak setuju."},
-    {id:20, axis:'authority', code:'K', pole:'Directing',     dir: 1, text:"Saya suka mengatakan kepada orang lain bila mereka salah."},
+    {id:20, axis:'authority', code:'K', pole:'Directing',     dir:-1, poleDir:-1, text:"Saya cenderung mengalah dalam perbedaan pendapat demi menjaga suasana tetap harmonis."},
 
     /* --- Social Orientation : Connector <-> Independent ------------ */
     {id:21, axis:'social', code:'B', pole:'Connector',   dir: 1, text:"Saya suka bergabung ke dalam suatu kelompok."},
@@ -1600,6 +1651,10 @@
 
   var QUESTION_BY_ID = {};
   QUESTIONS.forEach(function(q){ QUESTION_BY_ID[q.id] = q; });
+
+  /* dinaikkan setiap kali kalimat item atau aturan skoring berubah,
+     agar data lama dan baru dapat dipisahkan di Google Sheets */
+  var INSTRUMENT_VERSION = '1.5';
 
   var SCALE_LABELS = ["Sangat Tidak Sesuai","Tidak Sesuai","Sesuai","Sangat Sesuai"];
 
@@ -1647,9 +1702,9 @@
     E:{ low:{label:"Emotionally Expressive", desc:"Anda cenderung lebih mudah menunjukkan respons emosional dalam situasi kerja. Anda kemungkinan lebih terbuka mengekspresikan apa yang Anda rasakan dibandingkan menyembunyikannya."},
         mid:{label:"Emotionally Balanced", desc:"Anda dapat mengekspresikan emosi Anda, namun tetap mengendalikannya ketika situasi membutuhkan. Anda kemungkinan cukup fleksibel dalam menunjukkan maupun menahan respons emosional."},
         high:{label:"Emotionally Controlled", desc:"Anda cenderung mampu menjaga respons emosional ketika menghadapi situasi kerja. Dalam kondisi yang menekan atau menantang, Anda kemungkinan lebih memilih mempertahankan ketenangan dan mengendalikan reaksi sebelum merespons."}},
-    R:{ low:{label:"Action-Oriented", desc:"Anda cenderung lebih nyaman belajar dan bergerak melalui tindakan langsung dibandingkan berpikir panjang terlebih dahulu. Anda kemungkinan lebih cepat mencoba sesuatu daripada merencanakannya secara mendetail."},
-        mid:{label:"Reflective-Balanced", desc:"Anda dapat berpikir dan merencanakan sebelum bertindak, namun tidak berlarut-larut dalam prosesnya. Anda kemungkinan menyeimbangkan antara perencanaan dan tindakan sesuai kebutuhan situasi."},
-        high:{label:"Reflective & Conceptual", desc:"Anda cenderung banyak berpikir dan merencanakan sebelum bertindak. Anda kemungkinan menikmati proses memahami suatu persoalan secara mendalam, mempertimbangkan berbagai kemungkinan, dan menyusun pendekatan sebelum mulai mengerjakannya."}}
+    R:{ low:{label:"Action-First", desc:"Anda cenderung langsung bergerak dan menyusun langkah sambil berjalan dibandingkan memetakannya jauh sebelumnya. Anda kemungkinan lebih nyaman menanggapi situasi ketika hal itu benar-benar muncul daripada menyiapkan rencana untuk kemungkinan yang belum tentu terjadi."},
+        mid:{label:"Planning-Balanced", desc:"Anda dapat menyiapkan langkah ke depan ketika situasinya menuntut, namun tidak selalu merencanakan segala sesuatunya jauh sebelumnya. Anda kemungkinan menyesuaikan seberapa jauh Anda merencanakan tergantung pada tingkat kepentingan dan ketidakpastian pekerjaan."},
+        high:{label:"Forward-Planning", desc:"Anda cenderung meluangkan banyak waktu untuk memikirkan langkah yang akan datang secara terperinci sebelum mulai bertindak. Anda kemungkinan merasa lebih siap ketika sudah memetakan kemungkinan-kemungkinan yang dapat terjadi dan menyiapkan langkah untuk masing-masingnya."}}
   };
 
   var DRIVE_DICT = {
@@ -1693,7 +1748,7 @@
     C:{low:"bekerja fleksibel tanpa terikat keteraturan formal", high:"menjaga pekerjaan dan proses tetap rapi dan teratur"},
     D:{low:"melihat gambaran besar tanpa terjebak detail kecil", high:"memperhatikan ketepatan dan detail dengan cermat"},
     E:{low:"mengekspresikan respons emosional secara terbuka", high:"menjaga ketenangan dalam situasi yang menekan"},
-    R:{low:"belajar dan bergerak melalui tindakan langsung", high:"berpikir dan merencanakan secara mendalam sebelum bertindak"},
+    R:{low:"bergerak lebih dulu dan menyusun langkah sambil berjalan", high:"memetakan langkah ke depan secara terperinci sebelum bertindak"},
     A:{low:"menjaga ritme kerja tanpa harus selalu mengejar pencapaian tertinggi", high:"mengejar pencapaian dan hasil terbaik dalam pekerjaan"},
     G:{low:"bekerja dengan tempo yang lebih santai dan terjaga", high:"bekerja dengan intensitas tinggi dan daya tahan kerja yang kuat"},
     N:{low:"berpindah antar tugas secara fleksibel tanpa harus selalu menuntaskannya", high:"menuntaskan pekerjaan yang telah dimulai hingga selesai"},
@@ -1721,7 +1776,7 @@
     C:{low:"bekerja secara fleksibel tanpa terikat keteraturan yang formal", high:"menjaga pekerjaan dan prosesnya tetap rapi dan teratur"},
     D:{low:"menjaga fokus pada gambaran besar tanpa terjebak pada detail kecil", high:"memperhatikan ketepatan dan detail secara cermat"},
     E:{low:"menyampaikan respons dan perasaan secara terbuka", high:"menjaga ketenangan dalam situasi yang menekan"},
-    R:{low:"belajar dan bergerak melalui tindakan langsung", high:"berpikir dan merencanakan secara mendalam sebelum bertindak"},
+    R:{low:"bergerak lebih dulu dan menyusun langkah sambil berjalan", high:"merencanakan langkah ke depan dengan terperinci"},
     A:{low:"menjaga ritme kerja tanpa terbebani tuntutan untuk selalu mengungguli orang lain", high:"mengejar pencapaian dan hasil terbaik dalam pekerjaan"},
     G:{low:"menjaga energi kerja secara terukur dan berkelanjutan", high:"bekerja dengan intensitas tinggi dan daya tahan kerja yang kuat"},
     N:{low:"berpindah antar tugas secara fleksibel sesuai prioritas yang berubah", high:"menuntaskan pekerjaan yang telah dimulai hingga selesai"},
@@ -1735,7 +1790,7 @@
      ============================================================ */
   var AXIS_DEFS = [
     { key:'authority', label:'Authority & Control', subscales:['F','I','K','L','P','W'],
-      poleHigh:'Directing', poleLow:'Self-Directed',
+      poleHigh:'Directing', poleLow:'Guided',
       captionHigh:'Anda cenderung nyaman mengambil keputusan, menentukan arah, dan memberi arahan ketika situasi membutuhkannya, tanpa terlalu bergantung pada pengawasan eksternal. Kejelasan atas siapa yang memegang kendali kemungkinan menjadi hal yang penting bagi Anda.',
       captionLow:'Anda cenderung lebih nyaman berkontribusi di dalam arah yang telah ditetapkan dibandingkan menjadi pihak yang menetapkannya, dan tidak terlalu membutuhkan posisi untuk mengarahkan atau mengendalikan orang lain. Kejelasan mengenai apa yang diharapkan, arahan yang memadai, serta dukungan dari atasan kemungkinan membantu Anda bekerja dengan lebih percaya diri dan efektif.' },
     { key:'structure', label:'Structure & Thinking Style', subscales:['C','D','E','R'],
@@ -1797,7 +1852,7 @@
       envLess:["Ketika lingkungan sangat birokratis, terstruktur ketat, dan menuntut banyak koordinasi kelompok, kecenderungan eksploratif Anda mungkin terasa terkekang.",
                "Jika Anda diharuskan mengikuti prosedur baku tanpa ruang untuk menyesuaikan pendekatan, Anda mungkin merasa sulit menyalurkan dorongan Anda untuk mencoba cara-cara baru."]
     },
-    "Self-Directed|Systematic|Connector": {
+    "Guided|Systematic|Connector": {
       name:"Coordinator", meaning:"Seseorang yang menjaga keteraturan, konsistensi, dan keberlangsungan proses maupun tim.", keywords:"Consistency · Stability · Continuity",
       what:["Anda cenderung nyaman bekerja di dalam struktur dan arah kerja yang sudah jelas, tanpa merasa perlu menjadi pihak yang menetapkan arah tersebut. Anda tidak terlalu membutuhkan posisi untuk mengarahkan atau mengendalikan orang lain, tetapi tetap menikmati keterlibatan dengan orang-orang di sekitar Anda.",
             "Anda cenderung berkontribusi dengan memastikan pekerjaan tetap terorganisasi, informasi dapat tersampaikan dengan baik, dan hubungan kerja berjalan secara positif. Bagi Anda, pekerjaan dapat berjalan lebih efektif ketika prosesnya tertata dan setiap orang dapat menjalankan perannya dengan baik."],
@@ -1809,7 +1864,7 @@
       envLess:["Ketika bekerja dalam lingkungan yang tidak terstruktur, sering berubah tanpa penjelasan yang jelas, atau mengharuskan keputusan dibuat secara spontan, Anda mungkin membutuhkan lebih banyak usaha untuk menyesuaikan diri. Anda cenderung berusaha menciptakan keteraturan sendiri agar pekerjaan tetap dapat berjalan dengan baik.",
                "Jika lingkungan terlalu cepat dan menuntut penyelesaian segera tanpa cukup waktu untuk memeriksa detail, Anda juga mungkin merasa kualitas pekerjaan menjadi sulit dipertahankan. Dalam situasi seperti ini, penting untuk membedakan antara detail yang benar-benar penting dan detail yang dapat diselesaikan secara lebih sederhana agar ketelitian tidak menghambat fleksibilitas dan kecepatan kerja."]
     },
-    "Self-Directed|Systematic|Independent": {
+    "Guided|Systematic|Independent": {
       name:"Craftsman", meaning:"Seseorang yang menghasilkan karya berkualitas melalui ketelitian, keahlian, dan penguasaan terhadap pekerjaannya.", keywords:"Expertise · Precision · Quality",
       what:["Anda cenderung nyaman bekerja secara fokus dan mendalam dengan standar kerja yang rapi dan teliti, tanpa harus banyak bergantung pada keterlibatan kelompok. Anda tidak merasa perlu mengarahkan orang lain, dan bekerja paling baik ketika ekspektasi terhadap hasil kerja Anda sudah jelas sejak awal.",
             "Bagi Anda, kualitas kerja lahir dari fokus dan penguasaan mendalam terhadap suatu bidang. Anda kemungkinan berkembang baik dalam peran yang membutuhkan ketelitian dan konsistensi, di mana kualitas dan presisi menjadi prioritas utama dibandingkan kecepatan semata."],
@@ -1821,7 +1876,7 @@
       envLess:["Ketika lingkungan menuntut kolaborasi intens dan pengambilan keputusan yang selalu melibatkan banyak pihak, ritme kerja Anda yang fokus dan mendalam mungkin terasa kurang selaras.",
                "Jika Anda ditempatkan dalam situasi yang menuntut hasil cepat tanpa cukup waktu untuk memastikan ketelitian, Anda mungkin merasa standar kerja Anda sulit dipertahankan."]
     },
-    "Self-Directed|Fluid|Connector": {
+    "Guided|Fluid|Connector": {
       name:"Facilitator", meaning:"Seseorang yang menjembatani perbedaan perspektif dan membantu individu maupun tim berkolaborasi secara efektif.", keywords:"Connection · Collaboration · Bridging",
       what:["Anda cenderung nyaman mengikuti arah yang ada sambil tetap fleksibel dalam caranya, dan menaruh perhatian besar pada kualitas hubungan dengan orang-orang di sekitar Anda.",
             "Bagi Anda, pekerjaan berjalan lebih baik ketika orang-orang di dalamnya merasa nyaman dan proses dapat menyesuaikan diri dengan kebutuhan yang berubah. Anda kemungkinan berkembang baik dalam peran yang membutuhkan kemampuan menjembatani orang dan proses, terutama dalam situasi yang membutuhkan pendekatan yang luwes."],
@@ -1833,7 +1888,7 @@
       envLess:["Ketika lingkungan sangat kaku, kompetitif, atau minim interaksi antar orang, Anda mungkin merasa kurang leluasa menjalankan peran Anda.",
                "Jika Anda ditempatkan dalam situasi yang menuntut keputusan tegas secara cepat tanpa ruang untuk mempertimbangkan dampaknya terhadap hubungan, Anda mungkin merasa tidak nyaman menjalaninya."]
     },
-    "Self-Directed|Fluid|Independent": {
+    "Guided|Fluid|Independent": {
       name:"Explorer", meaning:"Seseorang yang mengeksplorasi kemungkinan baru, belajar dari pengalaman, dan menemukan pendekatan yang lebih efektif.", keywords:"Curiosity · Learning · Experimentation",
       what:["Anda cenderung fleksibel dalam pendekatan kerja dan lebih tertarik mencoba cara-cara baru dibandingkan terpaku pada satu jalur yang tetap. Anda tidak merasa perlu mengarahkan orang lain, dan cukup nyaman menjalankan arah yang sudah ditetapkan selama masih tersedia ruang untuk menyesuaikan caranya.",
             "Bagi Anda, ruang untuk bereksplorasi lebih berarti daripada mengikuti prosedur yang kaku. Anda kemungkinan berkembang baik ketika tujuan yang ingin dicapai dijelaskan dengan gamblang, namun cara mencapainya tidak dipatok secara sempit."],
@@ -1887,32 +1942,32 @@
         "Ketidakpastian baginya bukan hal yang perlu dihindari, melainkan ruang untuk bereksplorasi. Ia berkembang paling baik ketika diberi otonomi tinggi dan berada di lingkungan yang menghargai keberanian mengambil risiko serta belajar dari percobaan yang belum tentu berhasil.",
         "Tantangan yang perlu dikelola adalah kecenderungan bergerak sendiri sehingga sulit diprediksi oleh rekan kerja. Ia juga cenderung kurang mengomunikasikan rencananya kepada pihak lain."
       ] },
-    { key:"Self-Directed|Systematic|Connector", name:"Coordinator",
-      axes:"Self-Directed · Systematic · Connector",
+    { key:"Guided|Systematic|Connector", name:"Coordinator",
+      axes:"Guided · Systematic · Connector",
       keywords:"Consistency · Stability · Continuity",
       paras:[
         "Coordinator adalah seseorang yang menjaga keteraturan, konsistensi, dan keberlangsungan proses maupun tim. Ia nyaman bekerja di dalam struktur dan arah yang sudah jelas tanpa merasa perlu menjadi pihak yang menetapkannya. Ia berkontribusi dengan memastikan pekerjaan tetap terorganisasi, informasi tersampaikan dengan baik, dan hubungan kerja berjalan positif.",
         "Ia berkembang paling baik di lingkungan yang memiliki standar dan ekspektasi yang jelas, dengan dokumentasi yang rapi serta waktu yang cukup untuk bekerja teliti. Atasan dan rekan yang mudah dihubungi untuk memberi arahan juga membantunya bekerja dengan lebih percaya diri.",
         "Tantangan yang perlu dikelola adalah kecenderungan menuntut ketepatan sampai pekerjaan memakan waktu lebih lama. Ia juga terbiasa menerjemahkan sendiri arahan yang belum jelas, alih-alih meminta konfirmasi lebih awal."
       ] },
-    { key:"Self-Directed|Systematic|Independent", name:"Craftsman",
-      axes:"Self-Directed · Systematic · Independent",
+    { key:"Guided|Systematic|Independent", name:"Craftsman",
+      axes:"Guided · Systematic · Independent",
       keywords:"Expertise · Precision · Quality",
       paras:[
         "Craftsman adalah seseorang yang menghasilkan karya berkualitas melalui ketelitian, keahlian, dan penguasaan terhadap pekerjaannya. Ia bekerja secara fokus dan mendalam dengan standar yang rapi, tanpa banyak bergantung pada keterlibatan kelompok. Ia bekerja paling baik ketika ekspektasi terhadap hasil kerjanya sudah jelas sejak awal.",
         "Baginya, kualitas lahir dari penguasaan mendalam terhadap satu bidang. Ia berkembang paling baik di lingkungan yang menghargai keahlian dan memberi ruang untuk menekuni sesuatu secara mendalam, dibandingkan lingkungan yang menuntutnya terus berpindah tugas.",
         "Tantangan yang perlu dikelola adalah ritme kerjanya yang dapat memperlambat tim ketika ia ingin memastikan segalanya sesuai standar. Ia juga cenderung tenggelam dalam pekerjaannya sendiri sampai jarang menyuarakan kebutuhannya akan kejelasan atau bantuan."
       ] },
-    { key:"Self-Directed|Fluid|Connector", name:"Facilitator",
-      axes:"Self-Directed · Fluid · Connector",
+    { key:"Guided|Fluid|Connector", name:"Facilitator",
+      axes:"Guided · Fluid · Connector",
       keywords:"Connection · Collaboration · Bridging",
       paras:[
         "Facilitator adalah seseorang yang menjembatani perbedaan perspektif dan membantu individu maupun tim berkolaborasi secara efektif. Ia nyaman mengikuti arah yang ada sambil tetap fleksibel dalam caranya, dan menaruh perhatian besar pada kualitas hubungan dengan orang-orang di sekitarnya.",
         "Baginya, pekerjaan berjalan lebih baik ketika orang-orang di dalamnya merasa nyaman dan prosesnya dapat menyesuaikan diri dengan kebutuhan yang berubah. Ia berkembang paling baik di lingkungan yang kolaboratif, luwes, dan menghargai hubungan interpersonal yang positif.",
         "Tantangan yang perlu dikelola adalah kecenderungan mengutamakan keharmonisan sampai menunda keputusan yang sebenarnya perlu segera diambil. Ia juga dapat merasa kurang nyaman ketika harus mengikuti struktur yang sangat kaku dalam waktu lama."
       ] },
-    { key:"Self-Directed|Fluid|Independent", name:"Explorer",
-      axes:"Self-Directed · Fluid · Independent",
+    { key:"Guided|Fluid|Independent", name:"Explorer",
+      axes:"Guided · Fluid · Independent",
       keywords:"Curiosity · Learning · Experimentation",
       paras:[
         "Explorer adalah seseorang yang mengeksplorasi kemungkinan baru, belajar dari pengalaman, dan menemukan pendekatan yang lebih efektif. Ia fleksibel dalam pendekatan kerja dan lebih tertarik mencoba cara-cara baru daripada terpaku pada satu jalur yang tetap. Ia cukup nyaman menjalankan arah yang sudah ditetapkan selama masih tersedia ruang untuk menyesuaikan caranya.",
@@ -2006,9 +2061,11 @@
 
      Two independent computations run off the same responses:
 
-     a) POLE SCORES — a raw Likert answer is added to the pole the item
-        is keyed to. No automatic reverse scoring: an item keyed 'Fluid'
-        adds to Fluid, an item keyed 'Systematic' adds to Systematic.
+     a) POLE SCORES — the answer is credited to the pole the item is
+        keyed to: an item keyed 'Fluid' feeds Fluid, an item keyed
+        'Systematic' feeds Systematic. By default the RAW value is added.
+        An item carrying poleDir:-1 adds (5 - raw) instead — used when an
+        item is worded towards one pole but keyed to the other on purpose.
         Because the poles hold different numbers of items, the two sides
         are compared as MEAN PER ITEM (both stay on the 1-4 scale).
 
@@ -2040,7 +2097,7 @@
     var total = 0, count = 0;
     QUESTIONS.forEach(function(q){
       if(q.axis === axisKey && q.pole === pole){
-        total += answers[q.id];
+        total += (q.poleDir === -1) ? (5 - answers[q.id]) : answers[q.id];
         count += 1;
       }
     });
@@ -2242,6 +2299,7 @@
   var appEl = document.getElementById('app');
   var screens = {
     welcome: document.getElementById('screen-welcome'),
+    disclaimer: document.getElementById('screen-disclaimer'),
     instructions: document.getElementById('screen-instructions'),
     question: document.getElementById('screen-question'),
     processing: document.getElementById('screen-processing'),
@@ -2271,6 +2329,11 @@
       syncStickyOffset();
     } else {
       appEl.classList.remove('in-flow');
+    }
+    if(name === 'disclaimer'){
+      document.getElementById('topCount').textContent = 'Disclaimer';
+    } else if(name === 'welcome'){
+      document.getElementById('topCount').textContent = '01 / 40';
     }
     window.scrollTo(0,0);
   }
@@ -2344,6 +2407,12 @@
 
   document.getElementById('btnStart').addEventListener('click', function(){
     if(!validateParticipant()) return;
+    showScreen('disclaimer');
+  });
+  document.getElementById('discAgree').addEventListener('change', function(){
+    document.getElementById('btnDiscContinue').disabled = !this.checked;
+  });
+  document.getElementById('btnDiscContinue').addEventListener('click', function(){
     showScreen('instructions');
   });
   document.getElementById('btnBeginQuestions').addEventListener('click', function(){
@@ -2876,7 +2945,10 @@
     r.env.less.forEach(function(p){ paragraph(p); });
     divider();
 
-    paragraph('Catatan: Hasil ini menggambarkan kecenderungan gaya kerja berdasarkan respons Anda pada assessment ini, bukan label kepribadian yang bersifat mutlak atau diagnosis psikologis.', { size:9, color:INK_SOFT, lineHeight:12.5, spacingAfter:0 });
+    subheading('Tentang Hasil Assessment');
+    paragraph('Hasil assessment ini memberikan gambaran mengenai kecenderungan gaya kerja berdasarkan respons Anda terhadap 40 pernyataan. Hasil yang diperoleh tidak dimaksudkan sebagai label kepribadian yang bersifat mutlak maupun sebagai diagnosis psikologis.', { size:9, color:INK_SOFT, lineHeight:12.5, spacingAfter:6 });
+    paragraph('Sebagaimana alat ukur yang menggunakan penilaian diri (self-report), assessment ini memiliki keterbatasan dalam tingkat ketepatannya. Hasil sangat dipengaruhi oleh bagaimana Anda memandang dan mengevaluasi diri pada saat pengisian. Oleh karena itu, respons dapat menunjukkan perbedaan apabila assessment dilakukan kembali pada waktu atau dalam situasi yang berbeda. Persentase yang ditampilkan sebaiknya dipahami sebagai indikasi arah kecenderungan, bukan sebagai nilai yang bersifat presisi. Perbedaan persentase yang relatif kecil antara dua kecenderungan juga tidak selalu menunjukkan perbedaan yang bermakna.', { size:9, color:INK_SOFT, lineHeight:12.5, spacingAfter:6 });
+    paragraph('Hasil assessment sebaiknya dipertimbangkan sebagai salah satu sumber informasi dalam memahami gaya kerja seseorang. Pemahaman yang lebih menyeluruh dapat diperoleh dengan mempertimbangkan berbagai sumber lain, seperti pengalaman dan rekam jejak kerja, umpan balik dari rekan kerja maupun atasan, serta pengamatan terhadap perilaku dari waktu ke waktu. Dengan demikian, untuk keputusan yang berkaitan dengan penempatan, pengembangan, maupun seleksi, hasil assessment ini sebaiknya tidak digunakan sebagai satu-satunya dasar pertimbangan.', { size:9, color:INK_SOFT, lineHeight:12.5, spacingAfter:0 });
 
     pdf.save(fileBaseName() + '.pdf');
   }
@@ -3194,7 +3266,8 @@
       pekerjaan: participantJob,
       email: participantEmail,
       nomor_hp: participantPhone,
-      persona: r.persona.name
+      persona: r.persona.name,
+      versi_instrumen: INSTRUMENT_VERSION
     };
     /* satu kolom per axis: kutub, persentase, dan skor mentah kedua sisi */
     r.axes.forEach(function(a){
