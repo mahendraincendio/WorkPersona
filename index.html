@@ -323,7 +323,7 @@
     flex-shrink:0;
     padding-top:2px;
   }
-  .about-section{margin-bottom:14px;}
+  .faq-section:last-of-type{margin-bottom:52px;}
   .about-list{padding-top:20px;}
   .about-list p{
     margin:0 0 18px;
@@ -853,7 +853,7 @@
   .env-card p:last-child{margin-bottom:0;}
 
   .faq-section{
-    margin:8px 0 52px;
+    margin:8px 0 14px;
     background:var(--card);
     border:1px solid var(--line);
     border-radius:16px;
@@ -883,14 +883,6 @@
     color:var(--amber-deep);
   }
   .faq-section[open] .faq-master::after{content:"−";}
-  .faq-count{
-    font-size:11px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--ink-50);
-    white-space:nowrap;
-  }
-  @media (max-width:540px){ .faq-count{display:none;} }
   .faq-list{border-top:1px solid var(--line-soft); padding-bottom:14px;}
   .faq-item{border-bottom:1px solid var(--line-soft);}
   .faq-item summary{
@@ -1299,7 +1291,7 @@
     </div>
     <label class="disc-confirm" for="discAgree">
       <input type="checkbox" id="discAgree">
-      <span>Saya telah membaca dan memahami</span>
+      <span>Saya telah membaca dan memahami pernyataan di atas.</span>
     </label>
     <button class="btn btn-primary" id="btnDiscContinue" disabled>Lanjutkan</button>
   </section>
@@ -1414,10 +1406,9 @@
 
     </div>
 
-    <details class="faq-section about-section">
+    <details class="faq-section">
       <summary class="faq-master">
         <h3 class="section-title">Tentang Hasil Assessment</h3>
-        <span class="faq-count mono">Penting dibaca</span>
       </summary>
       <div class="faq-list about-list">
         <p>Hasil assessment ini memberikan gambaran mengenai kecenderungan gaya kerja berdasarkan respons Anda terhadap 40 pernyataan. Hasil yang diperoleh tidak dimaksudkan sebagai label kepribadian yang bersifat mutlak maupun sebagai diagnosis psikologis.</p>
@@ -1429,7 +1420,6 @@
     <details class="faq-section">
       <summary class="faq-master">
         <h3 class="section-title">Frequently Asked Questions</h3>
-        <span class="faq-count mono">8 pertanyaan</span>
       </summary>
       <div class="faq-list">
         <details class="faq-item">
@@ -1466,6 +1456,29 @@
         <details class="faq-item">
           <summary>Apakah saya hanya bisa bekerja dengan baik di lingkungan kerja yang mendukung persona saya?</summary>
           <p>Tidak. Lingkungan kerja yang disebutkan bukan syarat agar Anda dapat berkinerja baik, melainkan kondisi yang umumnya paling mendukung gaya kerja alami Anda. Di lingkungan yang berbeda, Anda tetap dapat beradaptasi dan bekerja secara efektif sesuai tuntutan peran maupun situasi.</p>
+        </details>
+      </div>
+    </details>
+
+    <details class="faq-section">
+      <summary class="faq-master">
+        <h3 class="section-title">Glosarium</h3>
+      </summary>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Directing dan Guided</summary>
+          <p><strong>Directing.</strong> Merupakan kecenderungan untuk menetapkan arah, mengambil keputusan, dan memengaruhi bagaimana pekerjaan dijalankan oleh orang lain. Seseorang dengan kecenderungan ini umumnya nyaman ketika memiliki tanggung jawab untuk mengarahkan pekerjaan, termasuk menentukan apa yang perlu dilakukan dan bagaimana pekerjaan tersebut dijalankan. Ketika terjadi perbedaan pendapat, ia juga cenderung menyampaikan pandangannya secara langsung.</p>
+          <p><strong>Guided.</strong> Merupakan kecenderungan untuk bekerja dalam arah yang telah ditetapkan oleh pihak lain. Seseorang dengan kecenderungan ini umumnya bekerja lebih efektif ketika ekspektasi, prioritas, dan batasan pekerjaannya sudah jelas sejak awal. Ia tidak secara khusus merasa perlu untuk menentukan arah atau mengatur bagaimana orang lain menjalankan pekerjaannya.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Systematic dan Fluid</summary>
+          <p><strong>Systematic.</strong> Merupakan kecenderungan untuk bekerja melalui keteraturan, ketelitian, dan perencanaan yang jelas. Seseorang dengan kecenderungan ini umumnya lebih nyaman ketika dapat menyiapkan langkah kerja terlebih dahulu, menjaga proses tetap teratur, serta bekerja dengan standar dan prosedur yang jelas.</p>
+          <p><strong>Fluid.</strong> Merupakan kecenderungan untuk bekerja secara luwes dan menyesuaikan langkah berdasarkan situasi yang dihadapi. Seseorang dengan kecenderungan ini umumnya dapat mulai bekerja meskipun struktur atau prosedurnya belum sepenuhnya tersedia, serta lebih mudah mengubah pendekatan ketika kondisi atau kebutuhan berubah.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Connector dan Independent</summary>
+          <p><strong>Connector.</strong> Merupakan kecenderungan untuk bekerja melalui interaksi dan hubungan dengan orang lain. Seseorang dengan kecenderungan ini umumnya nyaman memulai percakapan, membangun relasi dengan rekan kerja, dan merasa lebih berenergi ketika pekerjaannya melibatkan banyak interaksi.</p>
+          <p><strong>Independent.</strong> Merupakan kecenderungan untuk bekerja dengan interaksi yang lebih terbatas. Seseorang dengan kecenderungan ini umumnya tetap dapat bekerja secara produktif tanpa banyak interaksi, serta cenderung menjaga batas yang jelas antara hubungan kerja dan hubungan pribadi.</p>
         </details>
       </div>
     </details>
