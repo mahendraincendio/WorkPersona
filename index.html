@@ -1497,6 +1497,9 @@ a{color:inherit}
 .stat span{font-size:13px; color:var(--ink-soft)}
 .stat + .stat{padding-left:28px; border-left:1px solid var(--line)}
 .ctas{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+/* keterangan bahasa pernyataan */
+.lang-note{margin-top:20px !important; font-size:14px; color:var(--ink-soft); text-align:center; text-wrap:balance}
+.lang-note svg{display:inline-block; width:16px; height:16px; vertical-align:-3px; margin-right:7px; color:var(--flame)}
 
 /* ---------- sections ---------- */
 section{scroll-margin-top:80px}
@@ -1539,11 +1542,16 @@ section{scroll-margin-top:80px}
 .bar .fill{height:100%; width:var(--v); border-radius:999px; background:var(--flame); transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
 .bar .fill.r{margin-left:auto}
 .sample .note{font-size:13px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:14px}
+/* penjelasan tiga aspek, dipindah dari kepala bagian Persona Types ke ruang kosong di bawah kotak contoh */
+.sample .aspects{font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin-top:auto; background:var(--bg); border-radius:18px; padding:16px 18px}
+.sample .aspects p{margin:0 0 6px; color:var(--ink); font-weight:600}
+.sample .aspects ul{margin:0; padding-left:18px; display:grid; gap:4px}
+.sample .aspects li::marker{color:var(--flame)}
 @media (max-width:900px){ .get{grid-template-columns:1fr} }
 @media (max-width:520px){ .feat{grid-template-columns:96px minmax(0,1fr); gap:14px; padding-right:16px} .feat h3{font-size:20px} .feat p{font-size:14px} }
 
 /* persona explorer */
-.explorer{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:16px}
+.explorer{display:grid; grid-template-columns:minmax(0,1fr); gap:16px}
 .controls{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:24px; display:flex; flex-direction:column; gap:18px}
 .controls > p{font-size:14.5px; color:var(--ink-soft)}
 .axis h3{font:700 12px/1 var(--f-num); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:9px}
@@ -1553,7 +1561,7 @@ section{scroll-margin-top:80px}
 .hp-seg button{position:relative; z-index:1; border:0; background:none; cursor:pointer; min-height:44px; border-radius:999px; font:600 15px/1 var(--f-body); color:var(--ink-soft); transition:color .3s}
 .hp-seg button[aria-pressed="true"]{color:var(--white)}
 .axis-desc{font-size:13.5px; color:var(--ink-soft); margin-top:7px; min-height:2.8em}
-.result{--tint:#eee; position:relative; border-radius:26px; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); background:var(--tint); color:var(--navy); transition:background .5s, transform .4s ease}
+.result{--tint:#eee; position:relative; border-radius:26px; overflow:hidden; display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); background:var(--tint); color:var(--navy); transition:background .5s, transform .4s ease}
 .result .art{position:relative; margin:12px; border-radius:20px; overflow:hidden; min-height:300px}
 .result .art img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.12); transition:opacity .45s, transform .8s cubic-bezier(.2,.8,.2,1)}
 .result .art img.leaving{opacity:0; transform:scale(1.2)}
@@ -1707,6 +1715,12 @@ dialog[open]{animation:hp-pop .4s cubic-bezier(.2,.9,.3,1.2)}
   .instr-list li .num{flex:none; width:44px; height:44px; border-radius:14px; display:grid; place-items:center;
     background:var(--bg-2); color:var(--flame); font:700 17px/1 var(--f-num);}
   .scale-legend .sc{border-radius:18px;}
+  /* keterangan bahasa: dipisah dari daftar petunjuk supaya lebih menonjol */
+  .lang-callout{display:flex; align-items:center; gap:14px; margin:-14px 0 34px; padding:16px 20px; border-radius:20px;
+    background:var(--bg-2); border:1.5px solid var(--flame); color:var(--ink);}
+  .lang-callout svg{width:26px; height:26px; flex:none; color:var(--flame);}
+  .lang-callout p{margin:0; font-size:15.5px; line-height:1.5;}
+  .lang-callout strong{color:var(--flame-deep);}
 
   /* pernyataan */
   .q-card{border-radius:28px; box-shadow:0 24px 50px -28px rgba(18,32,58,.35);}
@@ -1783,9 +1797,8 @@ dialog[open]{animation:hp-pop .4s cubic-bezier(.2,.9,.3,1.2)}
   <div class="wrap">
     <a href="#top" aria-label="Incendio Consultant, back to top"><img data-img="img/logo.png" alt="Incendio Consultant" width="104" height="30"></a>
     <ul>
+      <li><a href="#personas">Persona Types</a></li>
       <li><a href="#about">Explanation</a></li>
-      <li><a href="#personas">Personas</a></li>
-      <li><a href="#how">How It Works</a></li>
     </ul>
     <button type="button" class="btn btn-flame js-start" data-goto="identity">Start the Assessment</button>
   </div>
@@ -1849,6 +1862,29 @@ dialog[open]{animation:hp-pop .4s cubic-bezier(.2,.9,.3,1.2)}
           <a class="btn btn-line" href="#personas">Explore the Personas</a>
         </div>
       </div>
+      <p class="lang-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>The 40 statements in this assessment are written in Bahasa Indonesia.</p>
+    </div>
+  </section>
+
+  <!-- PERSONAS -->
+  <section class="sec" id="personas">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <div class="l"><h2>Persona Types</h2></div>
+      </div>
+      <div class="explorer" data-reveal>
+        <div class="result" id="result" aria-live="polite">
+          <div class="art" id="rArt"><img data-img="img/initiator.webp" alt="Initiator persona illustration"></div>
+          <div class="body">
+            <div class="axes swap" id="hpAxes"></div>
+            <h3 class="swap" id="rName">Initiator</h3>
+            <p class="kw swap" id="rKw"></p>
+            <p class="mean swap" id="rMean"></p>
+            <button type="button" class="btn btn-navy" id="rMore">Read the Full Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="strip" id="strip" role="list" aria-label="All eight Work Personas"></div>
     </div>
   </section>
 
@@ -1887,57 +1923,17 @@ dialog[open]{animation:hp-pop .4s cubic-bezier(.2,.9,.3,1.2)}
             <div class="bar"><small>Social Orientation</small><div class="lbl"><span>Connector 72%</span><span class="dim">28% Independent</span></div><div class="track"><div class="fill" style="--v:72%"></div></div></div>
           </div>
           <p class="note">Each pair always adds up to 100%. The percentage shows how strongly your way of working leans toward one side of each aspect.</p>
+          <div class="aspects">
+            <p>Your Work Persona combines:</p>
+            <ul>
+              <li>How you use authority and control (Directing or Guided)</li>
+              <li>How you organize your work and thinking (Systematic or Fluid)</li>
+              <li>How you interact with others (Connector or Independent)</li>
+            </ul>
+          </div>
         </aside>
       </div>
-    </div>
-  </section>
 
-  <!-- PERSONAS -->
-  <section class="sec" id="personas">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <div class="l"><span class="pill">Work Persona Types</span><h2>Three Aspects, Eight Ways to Travel through Work</h2></div>
-        <p>Your Work Persona combines how you use authority and control (Directing or Guided), how you organize your work and thinking (Systematic or Fluid), and how you interact with others (Connector or Independent).</p>
-      </div>
-      <div class="explorer" data-reveal>
-        <div class="controls">
-          <p>Pick one side of each aspect to see the persona it forms.</p>
-          <div class="axis"><h3 id="ax0">Authority &amp; Control</h3>
-            <div class="hp-seg" data-v="0" role="group" aria-labelledby="ax0"><button type="button" id="ax0a" aria-pressed="true">Directing</button><button type="button" id="ax0b" aria-pressed="false">Guided</button></div>
-            <p class="axis-desc" id="axd0"></p></div>
-          <div class="axis"><h3 id="ax1">Structure &amp; Thinking</h3>
-            <div class="hp-seg" data-v="1" role="group" aria-labelledby="ax1"><button type="button" id="ax1a" aria-pressed="false">Systematic</button><button type="button" id="ax1b" aria-pressed="true">Fluid</button></div>
-            <p class="axis-desc" id="axd1"></p></div>
-          <div class="axis"><h3 id="ax2">Social Orientation</h3>
-            <div class="hp-seg" data-v="0" role="group" aria-labelledby="ax2"><button type="button" id="ax2a" aria-pressed="true">Connector</button><button type="button" id="ax2b" aria-pressed="false">Independent</button></div>
-            <p class="axis-desc" id="axd2"></p></div>
-        </div>
-        <div class="result" id="result" aria-live="polite">
-          <div class="art" id="rArt"><img data-img="img/initiator.webp" alt="Initiator persona illustration"></div>
-          <div class="body">
-            <div class="axes swap" id="hpAxes"></div>
-            <h3 class="swap" id="rName">Initiator</h3>
-            <p class="kw swap" id="rKw"></p>
-            <p class="mean swap" id="rMean"></p>
-            <button type="button" class="btn btn-navy" id="rMore">Read the Full Profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="strip" id="strip" role="list" aria-label="All eight Work Personas"></div>
-    </div>
-  </section>
-
-  <!-- HOW + CTA -->
-  <section class="sec" id="how">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <div class="l"><span class="pill">How It Works</span><h2>Three Steps from Trailhead to Results</h2></div>
-      </div>
-      <div class="steps">
-        <article class="step" data-reveal><span class="n">1</span><h3>Fill In Your Details</h3><p>Share your name, age, occupation, and contact details before you begin.</p><span class="meta">Before You Start</span></article>
-        <article class="step" data-reveal><span class="n">2</span><h3>Answer 40 Statements</h3><p>Rate how well each statement describes you on a scale of 1–4. There are no right or wrong answers.</p><span class="meta">8–10 Minutes</span></article>
-        <article class="step" data-reveal><span class="n">3</span><h3>Get Your Work Persona</h3><p>See your persona, your percentage on each aspect, your strengths, challenges, and supportive environment.</p><span class="meta">Shown Right Away</span></article>
-      </div>
       <div class="cta" id="start" data-reveal>
         <div>
           <h2>Ready to Understand How You Work?</h2>
@@ -1948,6 +1944,7 @@ dialog[open]{animation:hp-pop .4s cubic-bezier(.2,.9,.3,1.2)}
       </div>
     </div>
   </section>
+
 </div>
   </section>
 
@@ -2032,6 +2029,10 @@ dialog[open]{animation:hp-pop .4s cubic-bezier(.2,.9,.3,1.2)}
       <li><span class="num mono">02</span><span>There are no right or wrong answers. Choose the answer that best fits you and your experience.</span></li>
       <li><span class="num mono">03</span><span>If no answer fits you exactly, choose the one that comes closest to you.</span></li>
     </ul>
+    <div class="lang-callout" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <p><strong>Please note:</strong> the statements and answer options are written in Bahasa Indonesia.</p>
+    </div>
     <div class="eyebrow">Answer Scale</div>
     <p class="legend-lead">Choose one circle for each statement. Circles further to the left mean the statement is less true of you, and circles further to the right mean it is more true of you.</p>
     <div class="scale-legend">
